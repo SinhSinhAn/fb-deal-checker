@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #1c1c1e;
+      color: rgba(255, 255, 255, 0.88);
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #34c759, #30d158);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .version {
+      font-size: 11px;
+      opacity: 0.4;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toggle-label { font-size: 13px; }
+
+    .toggle {
+      position: relative;
+      width: 42px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .toggle-track::after {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: white;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toggle input:checked + .toggle-track {
+      background: #34c759;
+    }
+
+    .toggle input:checked + .toggle-track::after {
+      transform: translateX(18px);
+    }
+
+    .stats {
+      margin-top: 14px;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+
+    .stats strong {
+      color: #34c759;
+      opacity: 1;
+    }
+
+    .howto {
+      margin-top: 14px;
+      font-size: 11px;
+      opacity: 0.35;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">$</div>
+    <div>
+      <div class="title">Deal Checker</div>
+      <div class="version">v1.0.0</div>
+    </div>
+  </div>
+
+  <div class="toggle-row">
+    <span class="toggle-label">Analyze listings</span>
+    <label class="toggle">
+      <input type="checkbox" id="enabled-toggle" checked>
+      <span class="toggle-track"></span>
+    </label>
+  </div>
+
+  <div class="stats">
+    Listings checked this session: <strong id="stat-count">0</strong>
+  </div>
+
+  <div class="howto">
+    Browse Facebook Marketplace. Each listing gets a price check
+    against recent eBay sold listings. Green = good deal, red = overpriced.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

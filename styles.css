@@ -1,0 +1,234 @@
+/* ============================================================
+   Marketplace Deal Checker - Compact Liquid Glass Badges
+   Frosted glass pills that sit next to listing prices.
+   ============================================================ */
+
+/* --- Badge container --- */
+.dc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 6px;
+
+  /* Liquid glass material */
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+
+  /* Entrance */
+  opacity: 0;
+  transform: translateY(2px) scale(0.95);
+  animation: dc-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- Light theme glass --- */
+.dc-badge.dc-light {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 1px 6px rgba(0, 0, 0, 0.07),
+    0 4px 16px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  color: rgba(0, 0, 0, 0.78);
+}
+
+/* --- Dark theme glass --- */
+.dc-badge.dc-dark {
+  background: rgba(30, 30, 32, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 6px rgba(0, 0, 0, 0.22),
+    0 4px 16px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* --- Specular highlight (top edge reflection) --- */
+.dc-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10px;
+  right: 10px;
+  height: 1px;
+  border-radius: 10px 10px 0 0;
+  pointer-events: none;
+}
+
+.dc-badge.dc-light::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.75) 30%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.75) 70%,
+    transparent
+  );
+}
+
+.dc-badge.dc-dark::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1) 30%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.1) 70%,
+    transparent
+  );
+}
+
+/* --- Deal rating dot --- */
+.dc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* --- Separator --- */
+.dc-sep {
+  opacity: 0.2;
+  font-weight: 400;
+}
+
+/* --- Deal colors --- */
+.dc-great .dc-dot { background: #34c759; box-shadow: 0 0 5px rgba(52, 199, 89, 0.6); }
+.dc-great .dc-label { color: #34c759; }
+
+.dc-good .dc-dot { background: #30d158; box-shadow: 0 0 5px rgba(48, 209, 88, 0.6); }
+.dc-good .dc-label { color: #30d158; }
+
+.dc-fair-deal .dc-dot { background: #ffd60a; box-shadow: 0 0 5px rgba(255, 214, 10, 0.5); }
+.dc-fair-deal .dc-label { color: #b8960a; }
+.dc-dark.dc-fair-deal .dc-label { color: #ffd60a; }
+
+.dc-over .dc-dot { background: #ff9f0a; box-shadow: 0 0 5px rgba(255, 159, 10, 0.5); }
+.dc-over .dc-label { color: #e08600; }
+.dc-dark.dc-over .dc-label { color: #ff9f0a; }
+
+.dc-bad .dc-dot { background: #ff453a; box-shadow: 0 0 5px rgba(255, 69, 58, 0.5); }
+.dc-bad .dc-label { color: #ff453a; }
+
+/* --- Clickable badge (overpriced items link to eBay) --- */
+.dc-clickable {
+  cursor: pointer;
+}
+
+.dc-clickable:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+
+.dc-clickable:active {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+/* --- Condition warning tag --- */
+.dc-cond {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #ff9f0a;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 159, 10, 0.12);
+}
+
+.dc-dark .dc-cond {
+  background: rgba(255, 159, 10, 0.18);
+}
+
+/* --- Low confidence indicator --- */
+.dc-low-conf {
+  opacity: 0.7;
+}
+
+.dc-low-tag {
+  font-weight: 800;
+  font-size: 13px;
+  opacity: 0.4;
+  margin-right: 2px;
+}
+
+/* --- Savings/overpay text --- */
+.dc-pos { color: #34c759; }
+.dc-neg { color: #ff453a; }
+
+/* --- Fair value --- */
+.dc-fair {
+  opacity: 0.55;
+  font-weight: 500;
+}
+
+/* --- Loading state --- */
+.dc-loading {
+  min-width: 60px;
+  justify-content: center;
+  position: relative;
+}
+
+.dc-pulse {
+  display: inline-block;
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  animation: dc-skeleton 1.1s ease-in-out infinite;
+}
+
+.dc-light .dc-pulse { background: rgba(0, 0, 0, 0.08); }
+.dc-dark .dc-pulse { background: rgba(255, 255, 255, 0.1); }
+
+/* --- No data state --- */
+.dc-nodata {
+  opacity: 0.4;
+  font-weight: 500;
+  font-size: 10px;
+}
+
+/* --- Hover: subtle lift --- */
+.dc-badge:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.1),
+    0 6px 20px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Animations --- */
+@keyframes dc-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dc-skeleton {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 0.7; }
+}
+
+/* --- Reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .dc-badge {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .dc-pulse {
+    animation: none;
+    opacity: 0.5;
+  }
+  .dc-badge:hover {
+    transform: none;
+  }
+}
