@@ -108,9 +108,7 @@ fb-deal-checker/
 
 - [ ] Publish to Chrome Web Store
 - [ ] Support for Facebook Marketplace in other countries/currencies
-- [ ] Optional AI-powered pricing for items with no eBay comparables
-- [ ] Price trend visualization (is this item getting cheaper over time?)
-
 ## License
 
 MIT
+
